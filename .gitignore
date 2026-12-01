@@ -16,3 +16,6 @@
 !*.sql
 !*.go
 !*.mod
+!*.doc
+!*.docx
+!*.drawio
