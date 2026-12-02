@@ -5,6 +5,7 @@
 #include <fstream>
 #include <iomanip>
 #include <iostream>
+#include <random>
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -674,6 +675,14 @@ public:
         }
         return true;
     }
+    // Возвращает карточки соискателей для генерации операций.
+    const std::vector<Unemployed>& getApplicants() const {
+        return applicants_;
+    }
+    // Возвращает записи базы вакансий для генерации операций.
+    const std::vector<VacancyEntry>& getVacancies() const {
+        return vacancies_.getEntries();
+    }
     // Выдаёт соискателю направление на вакансию, если выполнены условия.
     bool issueReferral(int applicantId, int vacancyId, Date on) {
         Unemployed* applicant = findApplicant(applicantId);
@@ -1098,6 +1107,219 @@ void runScenario(EmploymentExchange& exchange, const std::vector<Event>& events,
     }
 }
 
+// Возвращает случайное целое число от min до max включительно.
+int randomNumber(std::mt19937& generator, int min, int max) {
+    std::uniform_int_distribution<int> distribution(min, max);
+    return distribution(generator);
+}
+
+// Возвращает случайный индекс непустого списка.
+std::size_t randomIndex(std::mt19937& generator, std::size_t size) {
+    std::uniform_int_distribution<std::size_t> distribution(0, size - 1);
+    return distribution(generator);
+}
+
+// Формирует операцию постановки на учёт со случайными данными соискателя.
+std::string generateApplicantAction(std::mt19937& generator, int id, Date day) {
+    const std::array<std::string, 8> surnames{
+        "Бондаренко", "Бойко", "Гринь", "Дорошенко", "Ким", "Кравченко",
+        "Сидоренко", "Шевченко"
+    };
+    const int age = randomNumber(generator, 20, 60);
+    const int position = randomNumber(generator, 0, positionCount - 1);
+    const int education = static_cast<int>(
+        randomIndex(generator, Unemployed::getEducationCatalog().size()));
+    const int totalExperience = randomNumber(generator, 0, std::min(240, (age - 18) * 12));
+    const int lastPositionMonths = randomNumber(generator, 0, std::min(72, totalExperience));
+    const int salary = randomNumber(generator, 45, 95) * 1000;
+
+    std::ostringstream action;
+    action << "register " << id << ' ' << std::quoted(surnames[randomIndex(generator, surnames.size())])
+           << ' ' << randomNumber(generator, 1, 2) << ' ' << age << ' ' << education
+           << ' ' << Unemployed::getProfessionIndexForPosition(position) << ' ' << position
+           << ' ' << lastPositionMonths << ' ' << totalExperience << ' ' << formatDate(day)
+           << ' ' << salary << ' ' << position << " 0";
+    return action.str();
+}
+
+// Формирует случайные данные новой вакансии в формате входной записи.
+std::string generateVacancyRecord(std::mt19937& generator, int id, Date day) {
+    const std::array<std::string, 6> firms{
+        "Механика", "Ремсервис", "Промтех", "Спектр", "Энергия", "Вектор"
+    };
+    const int position = randomNumber(generator, 0, positionCount - 1);
+    const int education = static_cast<int>(
+        randomIndex(generator, Unemployed::getEducationCatalog().size()));
+    const int salary = randomNumber(generator, 45, 100) * 1000;
+    const int totalExperience = randomNumber(generator, 0, 48);
+    const int lastPositionMonths = randomNumber(generator, 0, std::min(12, totalExperience));
+
+    std::ostringstream record;
+    record << id << ' ' << std::quoted(firms[randomIndex(generator, firms.size())])
+           << ' ' << position << ' ' << salary << " 0 18 65 " << education
+           << ' ' << totalExperience << ' ' << lastPositionMonths << ' ' << formatDate(day) << " 0";
+    return record.str();
+}
+
+struct ReferralTarget {
+    int applicantId;
+    int vacancyId;
+};
+
+// Выбирает соискателя и подходящую ему вакансию для выдачи направления.
+std::string generateReferralAction(const EmploymentExchange& exchange, std::mt19937& generator) {
+    std::vector<ReferralTarget> targets;
+    for (const Unemployed& applicant : exchange.getApplicants()) {
+        if (!applicant.isActive()) {
+            continue;
+        }
+        for (const VacancyEntry& vacancy : exchange.getVacancies()) {
+            if (!vacancy.isOpen() || vacancy.getPositionName() != applicant.getDesiredPositionName() ||
+                !vacancy.isApplicantSuitable(applicant)) {
+                continue;
+            }
+
+            const int vacancyId = vacancy.getId();
+            const std::vector<Referral>& referrals = applicant.getReferrals();
+            const bool alreadyPending = std::any_of(
+                referrals.begin(), referrals.end(), [vacancyId](const Referral& referral) {
+                    return referral.isPending() && referral.getVacancyId() == vacancyId;
+                });
+            if (!alreadyPending) {
+                targets.push_back({applicant.getId(), vacancyId});
+            }
+        }
+    }
+
+    if (targets.empty()) {
+        return "";
+    }
+    const ReferralTarget target = targets[randomIndex(generator, targets.size())];
+    return "refer " + std::to_string(target.applicantId) + ' ' + std::to_string(target.vacancyId);
+}
+
+// Выбирает незавершённое направление и определяет его результат.
+std::string generateOutcomeAction(const EmploymentExchange& exchange, std::mt19937& generator) {
+    std::vector<ReferralTarget> targets;
+    for (const Unemployed& applicant : exchange.getApplicants()) {
+        for (const Referral& referral : applicant.getReferrals()) {
+            if (referral.isPending()) {
+                targets.push_back({applicant.getId(), referral.getVacancyId()});
+            }
+        }
+    }
+
+    if (targets.empty()) {
+        return "";
+    }
+    const ReferralTarget target = targets[randomIndex(generator, targets.size())];
+    const std::string ids = std::to_string(target.applicantId) + ' ' + std::to_string(target.vacancyId);
+    if (randomNumber(generator, 1, 100) <= 65) {
+        return "hire " + ids;
+    }
+
+    const std::array<std::string, 3> reasons{
+        "Не подошли условия работы", "Соискатель выбрал другое предложение",
+        "Соискатель изменил планы"
+    };
+    std::ostringstream action;
+    action << "refuse " << ids << ' ' << std::quoted(reasons[randomIndex(generator, reasons.size())]);
+    return action.str();
+}
+
+// Выбирает действующую запись для удаления или снятия с учёта.
+std::string generateRemovalAction(const EmploymentExchange& exchange, std::mt19937& generator) {
+    std::vector<std::string> actions;
+    for (const Unemployed& applicant : exchange.getApplicants()) {
+        if (applicant.isActive()) {
+            const std::string id = std::to_string(applicant.getId());
+            actions.push_back("deregister " + id);
+            if (applicant.getReferrals().empty()) {
+                actions.push_back("remove_applicant " + id);
+            }
+        }
+    }
+    for (const VacancyEntry& vacancy : exchange.getVacancies()) {
+        if (vacancy.isOpen()) {
+            actions.push_back("remove_vacancy " + std::to_string(vacancy.getId()));
+        }
+    }
+    if (actions.empty()) {
+        return "";
+    }
+    return actions[randomIndex(generator, actions.size())];
+}
+
+// Генерирует операцию с учётом текущего состояния биржи.
+std::string generateAction(const EmploymentExchange& exchange, std::mt19937& generator,
+                           Date day, int& nextApplicantId, int& nextVacancyId) {
+    const int choice = randomNumber(generator, 1, 100);
+    std::string action;
+    if (choice >= 49 && choice <= 77) {
+        action = generateReferralAction(exchange, generator);
+    } else if (choice >= 78 && choice <= 96) {
+        action = generateOutcomeAction(exchange, generator);
+    } else if (choice > 96) {
+        action = generateRemovalAction(exchange, generator);
+    }
+    if (!action.empty()) {
+        return action;
+    }
+
+    // Если подходящих записей для выбранной операции нет, принимаем новую карточку или вакансию.
+    const int arrival = choice <= 48 ? choice : randomNumber(generator, 1, 48);
+    if (arrival <= 24) {
+        return generateApplicantAction(generator, nextApplicantId++, day);
+    }
+    return "add_vacancy " + generateVacancyRecord(generator, nextVacancyId++, day);
+}
+
+// Моделирует 30 рабочих дней со случайным числом операций в случайные секунды.
+Date runRandomSimulation(EmploymentExchange& exchange) {
+    using namespace std::chrono;
+    std::mt19937 generator{std::random_device{}()};
+    const sys_days firstDay{year{2026} / November / 1};
+    const int dayCount = 30;
+    int nextApplicantId = 1;
+    int nextVacancyId = 201;
+
+    // На момент открытия биржи в базе уже есть вакансии из предыдущих недель.
+    // Это позволяет показать отчёт по вакансиям, открытым более календарного месяца.
+    for (int index = 0; index < 5; ++index) {
+        const Date openedOn{firstDay - days{randomNumber(generator, 14, 45)}};
+        std::istringstream record(generateVacancyRecord(generator, nextVacancyId++, openedOn));
+        exchange.addVacancy(VacancyEntry::read(record));
+    }
+
+    std::cout << "Автоматическая симуляция работы биржи за " << dayCount << " дней\n";
+    for (int dayIndex = 0; dayIndex < dayCount; ++dayIndex) {
+        const Date day{firstDay + days{dayIndex}};
+        const int eventCount = randomNumber(generator, 6, 12);
+        std::vector<int> eventTimes;
+        for (int event = 0; event < eventCount; ++event) {
+            eventTimes.push_back(randomNumber(generator, openingTime + 1, closingTime - 1));
+        }
+        std::sort(eventTimes.begin(), eventTimes.end());
+
+        std::cout << "\nДень " << dayIndex + 1 << " из " << dayCount
+                  << " — " << formatDate(day) << '\n';
+        printReceipt(day, openingTime, "Открытие биржи труда");
+        std::size_t nextEvent = 0;
+        for (int second = openingTime; second < closingTime; ++second) {
+            while (nextEvent < eventTimes.size() && eventTimes[nextEvent] == second) {
+                const std::string action = generateAction(exchange, generator, day,
+                                                          nextApplicantId, nextVacancyId);
+                std::istringstream input(action);
+                printReceipt(day, second, executeEvent(exchange, day, input));
+                ++nextEvent;
+            }
+        }
+        printReceipt(day, closingTime, "Закрытие биржи труда");
+    }
+
+    return Date{firstDay + days{dayCount - 1}};
+}
+
 // Запускает симуляцию, выводит отчёты и сохраняет результаты.
 int main(int argc, char* argv[]) {
     try {
@@ -1106,39 +1328,37 @@ int main(int argc, char* argv[]) {
             "неправильно переданы аргументы запуска, пример: ./employment_exchange [исходные_данные сценарий файл_результатов]"
         );
 
-        // задаём дефолтные пути для исходных данных,
-        // сценария и результата
-        fs::path initialPath = "data/initial.txt";
-        fs::path scenarioPath = "data/scenario.txt";
+        EmploymentExchange exchange;
         fs::path resultPath = "result.txt";
+        Date reportDate;
 
-        // если переданы аргументы пути при запуске
-        // то заменяем ими дефолтные пути
-        if (argc == 4) {
-            initialPath = argv[1];
-            scenarioPath = argv[2];
+        if (argc == 1) {
+            reportDate = runRandomSimulation(exchange);
+        } else {
+            // Аргументы позволяют повторить проверочный запуск с готовым сценарием.
+            const fs::path initialPath = argv[1];
+            const fs::path scenarioPath = argv[2];
             resultPath = argv[3];
+
+            // Приводим путь к единому виду. Например, ./result.txt и result.txt
+            // будут считаться одним путём, даже если файл ещё не создан.
+            const fs::path outputPath = fs::weakly_canonical(resultPath);
+
+            // Защищаем исходные данные и сценарий от перезаписи результатами.
+            require(
+                outputPath != fs::weakly_canonical(initialPath) &&
+                outputPath != fs::weakly_canonical(scenarioPath),
+                "для результатов нужен отдельный файл"
+            );
+
+            exchange = loadState(initialPath);
+            const std::vector<Event> events = loadScenario(scenarioPath);
+            runScenario(exchange, events, scenarioPath);
+            reportDate = events.back().day;
         }
 
-        // Приводим путь к единому виду. Например, ./result.txt и result.txt
-        // будут считаться одним путём, даже если файл ещё не создан.
-        const fs::path outputPath = fs::weakly_canonical(resultPath);
-
-        // Защищаем исходные данные и сценарий от перезаписи результатами.
-        require(
-            outputPath != fs::weakly_canonical(initialPath) &&
-            outputPath != fs::weakly_canonical(scenarioPath),
-            "для результатов нужен отдельный файл"
-        );
-
-        // Сначала загружаем базу и расписание операций.
-        EmploymentExchange exchange = loadState(initialPath);
-        const std::vector<Event> events = loadScenario(scenarioPath);
-
-        runScenario(exchange, events, scenarioPath);
-
         // После последнего рабочего дня печатаем отчёты и сохраняем базу.
-        exchange.printReports(events.back().day, std::cout);
+        exchange.printReports(reportDate, std::cout);
         saveState(exchange, resultPath);
         std::cout << "\nИтоговые данные сохранены в " << resultPath.string() << '\n';
     } catch (const std::exception& error) {
