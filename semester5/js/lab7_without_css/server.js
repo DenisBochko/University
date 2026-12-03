@@ -95,7 +95,7 @@ const server = http.createServer((req, res) => {
   const route = req.url.split('?')[0];
 
   if (route === '/') return sendHtml(res, 200, homePage);
-  if (route === '/a.html') return sendHtml(res, 200, aboutPage);
+  if (route === '/about') return sendHtml(res, 200, aboutPage);
 
   const imageRoutes = {
     '/media-1': 'img1.png',
