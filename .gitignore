@@ -19,3 +19,5 @@
 !*.doc
 !*.docx
 !*.drawio
+!*.json
+!*.gitignore
