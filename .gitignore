@@ -1,6 +1,7 @@
 *
 .DS_Store
 !*/
+!*.gitignore
 
 !*.txt
 !*.html
@@ -16,8 +17,9 @@
 !*.sql
 !*.go
 !*.mod
+!*.json
+
 !*.doc
 !*.docx
 !*.drawio
-!*.json
-!*.gitignore
+!*mdj
