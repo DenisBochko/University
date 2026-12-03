@@ -3,8 +3,8 @@
 #include <string>
 
 // Ошибки в формулировках задания:
-// 1) template <class T, class T> — имя T объявлено дважды.
-// 2) template <class T1, T2> — перед T2 пропущено class или typename.
+// 1) template <class T, class T> имя T объявлено дважды.
+// 2) template <class T1, T2> перед T2 пропущено class или typename.
 // 3) template <class T> T f(int x) синтаксически допустимо, но T нельзя
 //    вывести из аргумента int: функцию можно вызвать только как f<тип>(x).
 // 4) inline template <class T> — неверный порядок; правильно:
