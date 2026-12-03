@@ -73,4 +73,3 @@ docker run -d --rm --init --name lab8-site -p 127.0.0.1:3000:3000 `
 
 docker stop lab8-site
 */
-s
