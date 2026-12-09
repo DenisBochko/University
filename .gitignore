@@ -18,6 +18,7 @@
 !*.go
 !*.mod
 !*.json
+!Dockerfile
 
 !*.doc
 !*.docx
