@@ -1,0 +1,283 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="factory-er" name="Фабрика">
+    <mxGraphModel dx="2054" dy="1123" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="438" pageHeight="637" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="product_types" parent="1" style="shape=table;childLayout=tableLayout;container=1;collapsible=0;horizontal=1;html=1;whiteSpace=wrap;verticalAlign=middle;swimlaneFillColor=#ffffff;rounded=0;fontFamily=Times New Roman;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;spacingLeft=0;startSize=30;fontSize=15;" value="&lt;b&gt;Вид товара&lt;/b&gt; (product_types)" vertex="1">
+          <mxGeometry height="98" width="398" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="product_types-row-0" parent="product_types" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="22" width="398" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="product_types-row-0-column-0" connectable="0" parent="product_types-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="Поле" vertex="1">
+          <mxGeometry height="22" width="124" as="geometry">
+            <mxRectangle height="22" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-0-column-1" connectable="0" parent="product_types-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="Тип" vertex="1">
+          <mxGeometry height="22" width="92" x="124" as="geometry">
+            <mxRectangle height="22" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-0-column-2" connectable="0" parent="product_types-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="Ограничение" vertex="1">
+          <mxGeometry height="22" width="182" x="216" as="geometry">
+            <mxRectangle height="22" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-1" parent="product_types" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="product_types-row-1-column-0" connectable="0" parent="product_types-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="product_type_id" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-1-column-1" connectable="0" parent="product_types-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="INT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-1-column-2" connectable="0" parent="product_types-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="PK" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-2" parent="product_types" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="product_types-row-2-column-0" connectable="0" parent="product_types-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="name" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-2-column-1" connectable="0" parent="product_types-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="TEXT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="product_types-row-2-column-2" connectable="0" parent="product_types-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="UNIQUE" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models" parent="1" style="shape=table;childLayout=tableLayout;container=1;collapsible=0;horizontal=1;html=1;whiteSpace=wrap;verticalAlign=middle;swimlaneFillColor=#ffffff;rounded=0;fontFamily=Times New Roman;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;spacingLeft=0;startSize=30;fontSize=15;" value="&lt;b&gt;Модель одежды&lt;/b&gt; (models)" vertex="1">
+          <mxGeometry height="144" width="398" x="20" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="models-row-0" parent="models" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="22" width="398" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="models-row-0-column-0" connectable="0" parent="models-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="Поле" vertex="1">
+          <mxGeometry height="22" width="124" as="geometry">
+            <mxRectangle height="22" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-0-column-1" connectable="0" parent="models-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="Тип" vertex="1">
+          <mxGeometry height="22" width="92" x="124" as="geometry">
+            <mxRectangle height="22" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-0-column-2" connectable="0" parent="models-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="Ограничение" vertex="1">
+          <mxGeometry height="22" width="182" x="216" as="geometry">
+            <mxRectangle height="22" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-1" parent="models" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="models-row-1-column-0" connectable="0" parent="models-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="model_id" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-1-column-1" connectable="0" parent="models-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="INT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-1-column-2" connectable="0" parent="models-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="PK" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-2" parent="models" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="models-row-2-column-0" connectable="0" parent="models-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="product_type_id" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-2-column-1" connectable="0" parent="models-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="INT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-2-column-2" connectable="0" parent="models-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="FK" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-3" parent="models" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="models-row-3-column-0" connectable="0" parent="models-row-3" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="name" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-3-column-1" connectable="0" parent="models-row-3" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="TEXT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-3-column-2" connectable="0" parent="models-row-3" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-4" parent="models" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="121" as="geometry" />
+        </mxCell>
+        <mxCell id="models-row-4-column-0" connectable="0" parent="models-row-4" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="unit_price" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-4-column-1" connectable="0" parent="models-row-4" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=11;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="NUMERIC(10,2)" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="models-row-4-column-2" connectable="0" parent="models-row-4" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="CHECK (&gt; 0)" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts" parent="1" style="shape=table;childLayout=tableLayout;container=1;collapsible=0;horizontal=1;html=1;whiteSpace=wrap;verticalAlign=middle;swimlaneFillColor=#ffffff;rounded=0;fontFamily=Times New Roman;fontColor=#000000;fillColor=#ffffff;strokeColor=#000000;strokeWidth=1;align=center;spacingLeft=0;startSize=30;fontSize=15;" value="&lt;b&gt;Поступление&lt;/b&gt; (receipts)" vertex="1">
+          <mxGeometry height="144" width="398" x="20" y="370" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts-row-0" parent="receipts" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="22" width="398" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts-row-0-column-0" connectable="0" parent="receipts-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="Поле" vertex="1">
+          <mxGeometry height="22" width="124" as="geometry">
+            <mxRectangle height="22" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-0-column-1" connectable="0" parent="receipts-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="Тип" vertex="1">
+          <mxGeometry height="22" width="92" x="124" as="geometry">
+            <mxRectangle height="22" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-0-column-2" connectable="0" parent="receipts-row-0" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=1;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="Ограничение" vertex="1">
+          <mxGeometry height="22" width="182" x="216" as="geometry">
+            <mxRectangle height="22" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-1" parent="receipts" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts-row-1-column-0" connectable="0" parent="receipts-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="receipt_id" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-1-column-1" connectable="0" parent="receipts-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="INT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-1-column-2" connectable="0" parent="receipts-row-1" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="PK" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-2" parent="receipts" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts-row-2-column-0" connectable="0" parent="receipts-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="model_id" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-2-column-1" connectable="0" parent="receipts-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="INT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-2-column-2" connectable="0" parent="receipts-row-2" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="FK, ON DELETE CASCADE" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-3" parent="receipts" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts-row-3-column-0" connectable="0" parent="receipts-row-3" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="receipt_date" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-3-column-1" connectable="0" parent="receipts-row-3" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="DATE" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-3-column-2" connectable="0" parent="receipts-row-3" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-4" parent="receipts" style="shape=tableRow;horizontal=0;startSize=0;collapsible=0;dropTarget=0;portConstraint=eastwest;html=1;strokeColor=#000000;fillColor=#ffffff;strokeWidth=0.65;" value="" vertex="1">
+          <mxGeometry height="23" width="398" y="121" as="geometry" />
+        </mxCell>
+        <mxCell id="receipts-row-4-column-0" connectable="0" parent="receipts-row-4" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="quantity" vertex="1">
+          <mxGeometry height="23" width="124" as="geometry">
+            <mxRectangle height="23" width="124" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-4-column-1" connectable="0" parent="receipts-row-4" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=1;" value="INT" vertex="1">
+          <mxGeometry height="23" width="92" x="124" as="geometry">
+            <mxRectangle height="23" width="92" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="receipts-row-4-column-2" connectable="0" parent="receipts-row-4" style="shape=partialRectangle;top=0;bottom=0;left=0;connectable=0;dropTarget=0;overflow=hidden;html=1;align=left;verticalAlign=middle;spacingRight=4;fontStyle=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=13;spacingLeft=8;fillColor=#ffffff;strokeColor=#000000;strokeWidth=0.65;right=0;" value="CHECK (&gt; 0)" vertex="1">
+          <mxGeometry height="23" width="182" x="216" as="geometry">
+            <mxRectangle height="23" width="182" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="type-model" edge="1" parent="1" source="product_types" style="edgeStyle=none;html=1;rounded=0;startSize=12;endSize=12;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=1;startArrow=ERmandOne;endArrow=ERzeroToMany;" target="models">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="type-model-source" connectable="0" parent="type-model" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;edgeLabel;align=center;fontColor=#000000;fontFamily=Times New Roman;fontSize=13;fontStyle=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.62" as="geometry">
+            <mxPoint x="23" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="type-model-target" connectable="0" parent="type-model" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;edgeLabel;align=center;fontColor=#000000;fontFamily=Times New Roman;fontSize=13;fontStyle=0;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <mxPoint x="23" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-receipt" edge="1" parent="1" source="models" style="edgeStyle=none;html=1;rounded=0;startSize=12;endSize=12;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;strokeColor=#000000;strokeWidth=1;startArrow=ERmandOne;endArrow=ERoneToMany;" target="receipts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="model-receipt-source" connectable="0" parent="model-receipt" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;edgeLabel;align=center;fontColor=#000000;fontFamily=Times New Roman;fontSize=13;fontStyle=0;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.62" as="geometry">
+            <mxPoint x="23" y="-8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-receipt-target" connectable="0" parent="model-receipt" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;edgeLabel;align=center;fontColor=#000000;fontFamily=Times New Roman;fontSize=13;fontStyle=0;" value="1..*" vertex="1">
+          <mxGeometry relative="1" x="0.5" as="geometry">
+            <mxPoint x="23" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend" connectable="0" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Times New Roman;fontColor=#000000;fontSize=12;" value="PK - первичный ключ. FK - внешний ключ.&lt;br&gt;Все поля обязательны (NOT NULL)." vertex="1">
+          <mxGeometry height="28" width="398" x="20" y="525" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
